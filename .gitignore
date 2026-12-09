@@ -1,0 +1,13 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+uploads/
+dist/
+node_modules/
+*.tsbuildinfo
+.DS_Store
+*.log
