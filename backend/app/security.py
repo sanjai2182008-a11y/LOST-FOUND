@@ -72,6 +72,20 @@ def current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bear
     return user
 
 
+def optional_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme), db: Session = Depends(get_db)) -> User | None:
+    """Resolve an optional bearer session for public pages with private owner views."""
+    if not credentials:
+        return None
+    claims = decode_token(credentials.credentials)
+    try:
+        user = db.get(User, int(claims["sub"]))
+    except (KeyError, TypeError, ValueError) as exc:
+        raise HTTPException(status_code=401, detail="Invalid or expired session") from exc
+    if not user:
+        raise HTTPException(status_code=401, detail="Account no longer exists")
+    return user
+
+
 def admin_user(user: User = Depends(current_user)) -> User:
     if user.role != "administrator":
         raise HTTPException(status_code=403, detail="Administrator access required")

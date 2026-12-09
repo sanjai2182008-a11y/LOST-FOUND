@@ -9,4 +9,12 @@ backend/__pycache__
 backend/tests
 .pytest_cache
 uploads
+/backend/uploads/
+**/uploads/
+*.db
+*.sqlite
+*.sqlite3
+**/*.db
+**/*.sqlite
+**/*.sqlite3
 *.db

@@ -60,7 +60,7 @@ def test_image_signature_validation_and_health(client):
     assert response.status_code == 415
     health = client.get("/api/health").json()
     assert health["status"] == "ok"
-    assert health["image_analysis"] in {"configured", "unavailable_without_model"}
+    assert health["image_analysis"] in {"local_mobilenetv3", "unavailable"}
 
 
 def test_admin_role_change_is_logged_and_self_demote_is_blocked(client):

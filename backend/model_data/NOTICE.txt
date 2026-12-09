@@ -1,0 +1,4 @@
+MobileNetV3-Small weights: timm/mobilenetv3_small_100.lamb_in1k, Apache-2.0.
+Source model: https://huggingface.co/onnx-community/mobilenetv3_small_100.lamb_in1k
+Source model SHA-256: d36eea8c3298d339c232581dff18beed6651eacd607d0a531b7bdb100f8dc713
+The bundled ONNX model exposes the classifier input (1024D image embedding) and omits the unused classification head. It is used only for local feature extraction.
